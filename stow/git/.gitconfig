@@ -69,3 +69,5 @@
 	allowedSignersFile = ~/.config/git/allowed-ssh-signers
 [tag]
 	gpgSign = true
+[branch]
+	autoSetupMerge = simple
