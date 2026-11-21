@@ -1,8 +1,3 @@
-# source local settings
-if [ -f "$HOME/.zshrc4mac" ] ; then
-  source "$HOME/.zshrc4mac"
-fi
-
 RESET='\033[0m'
 BLACK='\033[0;30m'
 RED='\033[0;31m'
@@ -154,11 +149,6 @@ compinit
 # <<< scala-cli completions <<<
 
 # ──────────────────────────────────────────────────
-
-if [ -e $HOME/.nix-profile/etc/profile.d/nix.sh ]; then
-  . $HOME/.nix-profile/etc/profile.d/nix.sh;
-fi # added by Nix installer
-
 
 if [ -d "$HOME/bin" ] ; then
   PATH="$PATH:$HOME/bin"

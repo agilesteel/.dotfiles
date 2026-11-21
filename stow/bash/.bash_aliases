@@ -49,7 +49,8 @@ alias update='\
   nix-env -u && \
   cd ~/.dotfiles && \
   gl && \
-  hmu'
+  hmu && \
+  omz update' # last: restarts the shell when it pulls changes
 
 alias updatef='\
   sudo apt update && \
@@ -65,7 +66,8 @@ alias updatef='\
   nix-env -u && \
   cd ~/.dotfiles && \
   gl && \
-  hmuf'
+  hmuf && \
+  omz update' # last: restarts the shell when it pulls changes
 
 alias updates='\
   sudo apt update && \
@@ -81,7 +83,8 @@ alias updates='\
   nix-env -u && \
   cd ~/.dotfiles && \
   gl && \
-  hms'
+  hms && \
+  omz update' # last: restarts the shell when it pulls changes
 
 # Git and GitHub
 alias fgco='gco $(gb | fzf)'
