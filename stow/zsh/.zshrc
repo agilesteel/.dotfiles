@@ -33,10 +33,7 @@ ZSH_THEME=""
 # Case-sensitive completion must be off. _ and - will be interchangeable.
 HYPHEN_INSENSITIVE="true"
 
-# Uncomment the following line to disable bi-weekly auto-update checks.
-# DISABLE_AUTO_UPDATE="true"
-
-zstyle ':omz:update' mode auto
+zstyle ':omz:update' mode disabled # updated by the update aliases (omz update)
 
 # Uncomment the following line if pasting URLs and other text is messed up.
 # DISABLE_MAGIC_FUNCTIONS=true
@@ -150,42 +147,6 @@ compinit
 
 # ──────────────────────────────────────────────────
 
-if [ -d "$HOME/bin" ] ; then
-  PATH="$PATH:$HOME/bin"
-
-  g="$HOME/bin/.npm-global"
-  npm set prefix $g
-
-  mkdir -p "$g/bin"
-  mkdir -p "$g/lib"
-
-  PATH="$PATH:$g/bin"
-fi
-
-# set PATH so it includes user's private bin if it exists
-if [ -d "$HOME/.local/bin" ] ; then
-  PATH="$HOME/.local/bin:$PATH"
-fi
-
-# set PATH so it includes coursier bin if it exists
-if [ -d "$HOME/.local/share/coursier/bin" ] ; then
-  PATH="$PATH:$HOME/.local/share/coursier/bin"
-fi
-
-if [ -d "$HOME/Library/Application Support/Coursier/bin" ] ; then
-  PATH="$PATH:$HOME/Library/Application Support/Coursier/bin"
-fi
-
-if [ -e $HOME/.nix-profile/bin/java ]; then
-  export JAVA_HOME="${$(readlink -f $HOME/.nix-profile/bin/java)%*/bin/java}" 2>/dev/null
-fi
-
-export JAVA_TOOL_OPTIONS="
--Dconfig.override_with_env_vars=true
--Djava.net.preferIPv4Stack=true
--Duser.timezone=UTC
-"
-
 if [ $(command -v fzf) ]; then
   # Set up fzf key bindings and fuzzy completion
   eval "$(fzf --zsh)"
@@ -200,12 +161,6 @@ export FZF_CTRL_T_OPTS="--preview 'bat --color=always --line-range :50 {}'"
 
 export FZF_ALT_C_COMMAND='fd --type d . --color=never --hidden'
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -50'"
-
-# MANPAGER
-export MANPAGER="sh -c 'col -bx | bat -l man -p'"
-export MANROFFOPT="-c"
-
-export LANG="C.UTF-8"
 
 # if [[ $(command -v keychain) ]]; then
 #   # git only tracks the exec bit, so a fresh clone under umask 002 yields 664
@@ -237,7 +192,6 @@ if [ $(command -v starship) ]; then
 
   # Blank line between prompts, but not before the first one (add_newline = false in starship.toml)
   _starship_newline() { [[ -n $_starship_drawn ]] && print; _starship_drawn=1 }
-  # Idempotent: on macOS login shells ~/.zprofile sources ~/.zshrc too, so this can run twice
   precmd_functions=(${precmd_functions:#_starship_newline} _starship_newline)
 fi
 
@@ -246,23 +200,10 @@ if [ $(command -v doppler) ]; then
   doppler configure flags disable env-warning --silent 2>/dev/null || true
 fi
 
-# vim & nvim
-if [[ $(command -v vim) && ! $(alias vim >/dev/null 2>&1) ]]; then
-  export EDITOR=$(which vim)
-  alias v=$EDITOR
-  alias vi=$EDITOR
-fi
-
-if [ $(command -v nvim) ]; then
-  export EDITOR=$(which nvim)
-  alias vim=$EDITOR
-fi
-
+# vim & nvim (EDITOR is set in ~/.zshenv)
+[[ $EDITOR == */nvim ]] && alias vim=$EDITOR
 alias v=$EDITOR
 alias vi=$EDITOR
-
-export SUDO_EDITOR=$EDITOR
-export VISUAL=$EDITOR
 
 # stow (th stands for target=home)
 stowth() {
