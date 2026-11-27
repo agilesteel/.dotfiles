@@ -1,7 +1,7 @@
 #!/bin/bash
 # Claude Code status line. Must stay compatible with macOS /bin/bash 3.2.
 #
-# Line 1: os user@host  model (effort) [fast]  dir  owner/repo  git (branch, status, +/- lines)  #PR state  "session name"
+# Line 1: os user@host  model (effort) [fast]  dir  owner/repo  git (branch, status)  #PR state  "session name"
 # Line 2: context bar %  5h % reset  7d % reset  cache %  $cost  ram  disk
 
 # Read every field in one jq call. Missing fields become "".
@@ -72,8 +72,7 @@ fi
 [ -n "$REPO" ] && LINE1+=" $(fg 66)${REPO}${RESET}"
 
 # Git section, same look as the shell prompt (starship.toml):
-#  branch ⇣1⇡2 *stash ~conflicted +staged !modified ?untracked +added -removed
-# The +/- counts are the uncommitted diff (`git diff --shortstat`), like starship's git_metrics.
+#  branch ⇣1⇡2 *stash ~conflicted +staged !modified ?untracked
 GIT_STATUS=$(git -C "$WORKSPACE" status --porcelain=v2 --branch 2>/dev/null)
 if [ -n "$GIT_STATUS" ]; then
   GIT=""
@@ -101,12 +100,6 @@ if [ -n "$GIT_STATUS" ]; then
   [ "$STAGED" -gt 0 ]     && GIT+=" $(fg 178)+${STAGED}"
   [ "$MODIFIED" -gt 0 ]   && GIT+=" $(fg 178)!${MODIFIED}"
   [ "$UNTRACKED" -gt 0 ]  && GIT+=" $(fg 76)?${UNTRACKED}"
-  # "3 files changed, 12 insertions(+), 4 deletions(-)"; either part may be missing
-  SHORTSTAT=$(git -C "$WORKSPACE" diff --shortstat 2>/dev/null)
-  ADDED=$(printf '%s' "$SHORTSTAT" | sed -n 's/.* \([0-9][0-9]*\) insertion.*/\1/p')
-  REMOVED=$(printf '%s' "$SHORTSTAT" | sed -n 's/.* \([0-9][0-9]*\) deletion.*/\1/p')
-  [ "${ADDED:-0}" -gt 0 ]   && GIT+=" $(fg 76)+${ADDED}"
-  [ "${REMOVED:-0}" -gt 0 ] && GIT+=" $(fg 196)-${REMOVED}"
   LINE1+=" ${GIT}${RESET}"
 fi
 

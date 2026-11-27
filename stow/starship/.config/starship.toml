@@ -9,7 +9,7 @@ format = """\
 $os\
 ($username$hostname${env_var.WSL_DISTRO_NAME} )\
 $directory\
-(${custom.github}$git_branch$git_commit$git_state$git_status$git_metrics )\
+(${custom.github}$git_branch$git_commit$git_state$git_status )\
 ${custom.doppler_prd}${custom.doppler_loc}${custom.doppler_other}\
 $fill\
 $sudo\
@@ -102,12 +102,6 @@ tag_disabled = false
 tag_symbol = ' #'
 style = 'fg:76'
 format = '[@$hash$tag]($style)'
-
-[git_metrics]
-disabled = false
-added_style = 'fg:76'
-deleted_style = 'fg:196'
-format = '( [+$added]($added_style))( [-$deleted]($deleted_style))'
 
 [git_state]
 style = 'fg:196'
