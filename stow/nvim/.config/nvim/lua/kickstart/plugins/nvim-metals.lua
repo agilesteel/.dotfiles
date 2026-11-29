@@ -102,6 +102,35 @@ return {
         end,
         group = nvim_metals_group,
       })
+
+      -- Metals highlights SQL identifiers inside sql"..." strings as plain `variable`
+      -- tokens, which look like mutable vars. Recolor the ones that sit in string
+      -- text (not inside a ${...} splice) like immutable values.
+      vim.api.nvim_set_hl(0, '@lsp.typemod.variable.inString', { link = '@lsp.mod.readonly', default = true })
+      vim.api.nvim_create_autocmd('LspTokenUpdate', {
+        group = nvim_metals_group,
+        callback = function(args)
+          local token = args.data.token
+          if token.type ~= 'variable' or token.modifiers.readonly then
+            return
+          end
+          local client = vim.lsp.get_client_by_id(args.data.client_id)
+          if not client or client.name ~= 'metals' then
+            return
+          end
+          local ok, node = pcall(vim.treesitter.get_node, { bufnr = args.buf, pos = { token.line, token.start_col } })
+          while ok and node do
+            local type = node:type()
+            if type == 'interpolation' then
+              return
+            elseif type == 'interpolated_string' or type == 'string' then
+              vim.lsp.semantic_tokens.highlight_token(token, args.buf, args.data.client_id, '@lsp.typemod.variable.inString')
+              return
+            end
+            node = node:parent()
+          end
+        end,
+      })
     end,
   },
 }
