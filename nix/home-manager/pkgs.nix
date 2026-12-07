@@ -2,7 +2,7 @@ nixpkgs: nixpkgsForJava: nixpkgsForFrequentUpdates: direnv-instant: system:
 let
   mangling = {
     java = "graalvm-ce";
-    nodejs = "nodejs_24";
+    nodejs = "nodejs_26";
   };
 
   pkgsForJava = import nixpkgsForJava {

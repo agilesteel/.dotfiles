@@ -2,7 +2,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixpkgsForFrequentUpdates.url = "github:nixos/nixpkgs";
-    nixpkgsForJava.url = "github:nixos/nixpkgs?rev=2f17caa8d7c8c198dbb06d0c1c4a71b29f0a4f11";
+    nixpkgsForJava.url = "github:nixos/nixpkgs?rev=b7b1175dc3ef5ce9057e4e6ba5fc43dc08b5cdc4";
 
     direnv-instant = {
       url = "github:Mic92/direnv-instant";
