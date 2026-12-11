@@ -42,6 +42,7 @@ alias update='\
   cs update && \
   gh extension install dlvhdr/gh-dash --force && \
   gh extension install github/gh-stack --force && \
+  gh extension install GitHubSecurityLab/gh-secure --force && \
   moshi-hook update && \
   moshi-hook service restart && \
   refresh-completions && \
@@ -59,6 +60,7 @@ alias updatef='\
   cs update && \
   gh extension install dlvhdr/gh-dash --force && \
   gh extension install github/gh-stack --force && \
+  gh extension install GitHubSecurityLab/gh-secure --force && \
   moshi-hook update && \
   moshi-hook service restart && \
   refresh-completions && \
@@ -76,6 +78,7 @@ alias updates='\
   cs update && \
   gh extension install dlvhdr/gh-dash --force && \
   gh extension install github/gh-stack --force && \
+  gh extension install GitHubSecurityLab/gh-secure --force && \
   moshi-hook update && \
   moshi-hook service restart && \
   refresh-completions && \
