@@ -43,8 +43,7 @@ alias update='\
   gh extension install dlvhdr/gh-dash --force && \
   gh extension install github/gh-stack --force && \
   gh extension install GitHubSecurityLab/gh-secure --force && \
-  moshi-hook update && \
-  moshi-hook service restart && \
+  { ! command -v moshi-hook >/dev/null || { moshi-hook update && moshi-hook service restart; }; } && \
   refresh-completions && \
   nix-channel --update && \
   nix-env -u && \
@@ -61,8 +60,7 @@ alias updatef='\
   gh extension install dlvhdr/gh-dash --force && \
   gh extension install github/gh-stack --force && \
   gh extension install GitHubSecurityLab/gh-secure --force && \
-  moshi-hook update && \
-  moshi-hook service restart && \
+  { ! command -v moshi-hook >/dev/null || { moshi-hook update && moshi-hook service restart; }; } && \
   refresh-completions && \
   nix-channel --update && \
   nix-env -u && \
@@ -79,8 +77,7 @@ alias updates='\
   gh extension install dlvhdr/gh-dash --force && \
   gh extension install github/gh-stack --force && \
   gh extension install GitHubSecurityLab/gh-secure --force && \
-  moshi-hook update && \
-  moshi-hook service restart && \
+  { ! command -v moshi-hook >/dev/null || { moshi-hook update && moshi-hook service restart; }; } && \
   refresh-completions && \
   nix-channel --update && \
   nix-env -u && \

@@ -39,6 +39,12 @@ export JAVA_TOOL_OPTIONS="
 -Duser.timezone=UTC
 "
 
+# Linux: some sessions (e.g. a multiplexer server started outside a login) lack
+# XDG_RUNTIME_DIR, so `systemctl --user` can't find the user manager's socket.
+if [ -z "$XDG_RUNTIME_DIR" ] && [ -d "/run/user/$UID" ]; then
+  export XDG_RUNTIME_DIR="/run/user/$UID"
+fi
+
 export LANG="C.UTF-8"
 
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
