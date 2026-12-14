@@ -38,8 +38,11 @@ let
         });
       };
 
+      # Only the nodejs installed in home.nix: overriding `nodejs` itself would
+      # change every package that builds with it, which then misses the binary
+      # cache and gets built locally.
       nodejsOverlay = final: _: {
-        nodejs = final.${mangling.nodejs};
+        nodejs-preferred = final.${mangling.nodejs};
       };
 
       # Every scala tool in nixpkgs takes a `jre` argument resolved against the

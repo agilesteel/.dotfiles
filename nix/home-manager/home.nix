@@ -86,7 +86,7 @@ in
         nix-direnv
         nixd
         nnn
-        nodejs
+        nodejs-preferred
         nvd
         ookla-speedtest
         openssl
