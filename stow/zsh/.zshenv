@@ -33,11 +33,11 @@ if [ -e "$HOME/.nix-profile/bin/java" ]; then
   export JAVA_HOME="${$(readlink -f "$HOME/.nix-profile/bin/java")%/bin/java}"
 fi
 
-export JAVA_TOOL_OPTIONS="
+export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-
 -Dconfig.override_with_env_vars=true
 -Djava.net.preferIPv4Stack=true
 -Duser.timezone=UTC
-"
+}"
 
 # Linux: some sessions (e.g. a multiplexer server started outside a login) lack
 # XDG_RUNTIME_DIR, so `systemctl --user` can't find the user manager's socket.
