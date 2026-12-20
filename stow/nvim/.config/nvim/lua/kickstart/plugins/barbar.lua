@@ -11,6 +11,5 @@ return {
       vim.g.barbar_auto_setup = false
     end,
     opts = {},
-    version = '^1.0.0',
   },
 }
