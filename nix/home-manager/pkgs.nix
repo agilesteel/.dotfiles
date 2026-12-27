@@ -18,7 +18,22 @@ let
       frequentUpdatesOverlay =
         final: prev:
         let
-          overlays = [ (_: _: { nodejs = final.${mangling.nodejs}; }) ];
+          overlays = [
+            (_: _: { nodejs = final.${mangling.nodejs}; })
+
+            # herdr isn't in the binary cache, so it and its zig_0_16 build
+            # locally. Clang 23 (darwin stdenv) makes incompatible-pointer-types
+            # an error, which breaks zig's C bootstrap (zig2.c). Drop once
+            # nixpkgs fixes zig_0_16 upstream.
+            (_: prev: {
+              zig_0_16 = prev.zig_0_16.overrideAttrs (old: {
+                env = (old.env or { }) // {
+                  NIX_CFLAGS_COMPILE = toString (old.env.NIX_CFLAGS_COMPILE or "")
+                    + " -Wno-error=incompatible-pointer-types";
+                };
+              });
+            })
+          ];
           pkgsForFrequentUpdates = import nixpkgsForFrequentUpdates {
             inherit system overlays;
             config.allowUnfree = true;
